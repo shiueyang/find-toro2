@@ -223,6 +223,46 @@ above face-on (0.0193 ≈ 1.06× the face-on value; a Cd a little above 2.2 expl
 **without attitude control whose rotational state is still evolving**, which is TORO-2's situation, and both values sit in or near
 TORO-2's CAD range [0.0128, 0.0182]. A/m still cannot decide between DD and CJ; DD has a TLE, so DD is tracked first.
 
+## 10. Re-search on 2026-12-05 (12 months of data)
+
+### 10.1 Catalog and SatNOGS status
+- Space-Track (own login): 126 entries for 2025-276; still unnamed with element sets: L, AA, AB, CN, CX, CY, CZ, DD, DM
+  (OBJECT DP = PHI-1); the last element set of CJ is 2026-04-07. Two late-catalogued payloads, FGN-TUG-S01 (100399) and
+  FRG-10D1 (100400), are not TORO-2. No analyst objects (8xxxx) in the plane.
+- SatNOGS DB: TORO-2 (98495) has followed 66765 (DD) since 2026-09-17. None of the other eight unnamed objects has an entry or
+  a follower; SPiN-2, TRYAD-1/2, CTC-1A/B/C, PW-6U and 3UCubed-A still use year-old pre-launch supplemental TLEs.
+- TORO-2 observations on DD: forum post #253 (PE0SAT, 24 h STRF) found no unknown signal at 401.580 MHz. Four Network
+  observations on 2026-11-20 are vetted "good", but the signal is **NasbSat-1 (67289, 401.600 MHz GMSK 2k4, one burst every
+  35 s)**: `scripts/doppler_match.py` fits the burst points from three stations with RMS 0.32 kHz and a fitted frequency of
+  401.6001 MHz; every other candidate is above 3.9 kHz RMS. So there is still no TORO-2 signal anywhere.
+
+### 10.2 Twelve-month A/m series (`scripts/am_timeseries.py`, `results/am_timeseries.md`)
+Raw A/m drifts for all objects together (time-varying atmosphere-model bias: about 1.4-1.5x high in Dec-Mar, about 0.6x low in
+November). The 2026-04-16..05-15 window, where the method was validated on PARUS-6U1 to 5%, is the absolute anchor, and a
+common-mode factor from passive objects is divided out. **The absolute values in sections 7 and 9, computed in the Dec-Jan
+window, were about 1.5x too high** (the PHASMA pair is 0.016-0.017, not 0.021-0.024).
+
+| Object | Corrected A/m median (m2/kg) | 12-month spread | Reading |
+|--|--|--|--|
+| **DD (66765)** | **0.0134** (0.0103-0.0153) | **37%** | The only unnamed object with element sets whose A/m changes; median = 1.05x the TORO-2 deployed-tumbling theory 0.0128 |
+| CJ (66746) | 0.0119 -> 0.0165 (until April) | 31% | Also changing, also inside the TORO-2 deployed range; track lost, no TLE |
+| AB / CZ | 0.0102 / 0.0100 | 9% / 7% | Steady twins (TRYAD pair) |
+| **CX (66759)** | **0.0074** | 6% | Singleton; = 0.95x the TORO-2 stowed-tumbling theory 0.0078 |
+| L (66676) | 0.0065 | 4% | Twin of WISDOM-A (0.0064): WISDOM-B |
+| AA / CY / DM / CN | 0.0058 / 0.0057 / 0.0055 / 0.0051 | 2-5% | Four near-identical: CTC-1 x3 plus one |
+| Ref: PHASMA-LAMARR / DIRAC | 0.0160 / 0.0168 | 23% / 5% | 3U with deployed panels |
+| Ref: BRO-17 / BRO-20 / T.MicroSat-1 | 0.0043 / 0.0043 / 0.0065 | | 8U |
+
+TORO-2 (11 kg) theory: deployed tumbling 0.0128, deployed face-on 0.0182, stowed tumbling 0.0078 (body 226x100x454 mm, surface / 4).
+
+### 10.3 Conclusion and tracking order (`data/candidate_order.json`)
+1. **DD (66765)**: still the best physical match (after the absolute correction it sits on the deployed-tumbling value).
+2. **CX (66759)**: if the panels never deployed (the spacecraft never booted), this is the only singleton that fits. New first backup.
+3. AA, CY, DM, CN: one of the four is not a CTC-1; cannot be split further.
+4. AB, CZ, L: clear twin signatures, least likely.
+If CJ is TORO-2 there is currently no way to track it. Of these nine TLEs only DD is used in SatNOGS, by TORO-2 itself.
+Ground-station handoff: [handoff_ground_station.md](handoff_ground_station.md).
+
 ## 8. Ground-station operations (from 2026-09-16: track OBJECT DD first; CJ depends on its Space-Track status)
 
 - Track `results/toro2_candidate_tles.txt` entry 1 (OBJECT H) first; passes in `results/stk/access_R01_*`.

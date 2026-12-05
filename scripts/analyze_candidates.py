@@ -152,6 +152,11 @@ def main():
     if os.path.exists(bp):
         for r in csv.DictReader(open(bp, encoding="utf-8")):
             am[int(r["norad"])] = float(r["am"])
+    # 優先採用 12 個月、共模修正後的 A/m（scripts/am_timeseries.py；以 PARUS-6U1 驗證過的時段為絕對基準）
+    npth = os.path.join(RES, "am_normalized_summary.csv")
+    if os.path.exists(npth):
+        for r in csv.DictReader(open(npth, encoding="utf-8")):
+            am[int(r["norad"])] = float(r["am_norm_median"])
     W = dict(WEIGHTS)
     if not am:
         W["E"] = 0.0
@@ -191,6 +196,13 @@ def main():
                  bstar_ratio_vs_8U=ratio, sep_dt_s=dtsep, am_est=am.get(o["norad"]), am_ratio_vs_toro2=am_ratio,
                  score=round((W["A"] * sA + W["B"] * sB + W["C"] * sC + W["D"] * sD + W["E"] * sE) / wsum, 3))
     unknowns.sort(key=lambda o: (-o["score"], o["norad"]))
+    # 人工判讀後的追蹤順序（data/candidate_order.json）優先於自動分數：R01、R02… 依此排列
+    op = os.path.join(os.path.dirname(IDENT_FILE), "candidate_order.json")
+    if os.path.exists(op):
+        import json
+        order = json.load(open(op, encoding="utf-8")).get("order", [])
+        rank = {n: i for i, n in enumerate(order)}
+        unknowns.sort(key=lambda o: (rank.get(o["norad"], 999), -o["score"]))
 
     # --- CSV ------------------------------------------------------------------------
     cols = ["rank", "norad", "intdes", "name", "gcat_name", "gcat_owner", "mass_kg", "length_m", "diam_m", "span_m",

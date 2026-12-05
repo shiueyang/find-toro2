@@ -102,6 +102,8 @@ def main():
     ap.add_argument("--gs", default="NTUT,TASA", help="逗號分隔，或 name:lat:lon:alt_m:minel")
     ap.add_argument("--port", type=int, default=5001)
     ap.add_argument("--no-save", action="store_true")
+    ap.add_argument("--replace-scenario", action="store_true",
+                    help="允許卸載 STK 目前開著的其他場景（未存檔的變更會遺失）")
     ap.add_argument("--aer-top", type=int, default=1, help="輸出 AER 細節報表的前 N 名候選")
     a = ap.parse_args()
 
@@ -135,6 +137,11 @@ def main():
             for cls in ("Satellite", "Facility", "Constellation"):
                 c.cmd(f"UnloadMulti / */{cls}/*", quiet=True)
         else:
+            # STK 一次只能開一個場景。卸載別的場景會丟掉它尚未儲存的變更，所以預設拒絕，
+            # 必須明確加 --replace-scenario（2026-12-05：曾因此關掉使用者開著的 toro4_uhf_sband_xband）。
+            if not a.replace_scenario:
+                sys.exit(f"STK 目前開著別的場景 {scen}。請先在 STK 存檔並關閉它，"
+                         f"或確認可以丟棄未存檔變更後加上 --replace-scenario 再執行。")
             print(f"  卸載目前場景 {scen} 並新建 {SCEN_NAME}")
             c.cmd("Unload / *")
             c.cmd(f"New / Scenario {SCEN_NAME}")

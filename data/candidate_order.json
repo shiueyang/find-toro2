@@ -1,0 +1,15 @@
+{
+  "_comment": "Tracking order decided on 2026-12-05 from the 12-month, common-mode-corrected A/m series (results/am_timeseries.md). Overrides the automatic score in analyze_candidates.py.",
+  "order": [66765, 66759, 66690, 66760, 66773, 66750, 66691, 66761, 66676],
+  "reasons": {
+    "66765": "DD: only unknown with a time-varying A/m (0.0103-0.0153, median 0.0134) = TORO-2 deployed+tumbling theory 0.0128. Already followed by TORO-2 in SatNOGS DB since 2026-09-17; no TORO-2 signal seen.",
+    "66759": "CX: steady 0.0074 = TORO-2 with panels stowed (0.0078). Singleton, no twin. Best new candidate if the panels never deployed.",
+    "66690": "AA: steady 0.0058, one of four near-identical objects (CTC-1 x3 + one other).",
+    "66760": "CY: steady 0.0057, same group.",
+    "66773": "DM: steady 0.0055, same group.",
+    "66750": "CN: steady 0.0051, same group.",
+    "66691": "AB: steady 0.0102, twin of CZ (likely TRYAD pair).",
+    "66761": "CZ: steady 0.0100, twin of AB.",
+    "66676": "L: steady 0.0065, twin of WISDOM-A (0.0064), likely WISDOM-B."
+  }
+}

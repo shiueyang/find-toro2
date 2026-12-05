@@ -8,35 +8,22 @@ Working hypothesis: the spacecraft is intact and in orbit but never powered its 
 still-unidentified catalog objects from that launch (`TRANSPORTER-15 OBJECT xx`) is TORO-2, so that ground stations can
 track it blind and attempt to command it.
 
-## Status (2026-09-17)
+## Status (2026-12-05 re-search)
 
-> **Correction 2026-09-16.** Our first candidate, OBJECT H (66673), was identified by SatNOGS / Libre Space as
-> **PHASMA-LAMARR** (3U, deployed panels) from RF observations and ikhnos Doppler analysis; OBJECT R (66681) is
-> **PHASMA-DIRAC**. RF evidence overrides orbital-dynamics inference, so H and R are excluded. GCAT's name assignments for this
-> launch proved unreliable (H, R, CX and CJ were all wrong), so the ranking no longer uses GCAT identifications or masses.
-> Details in [docs/method.md §9](docs/method.md); the superseded reasoning is kept in [docs/why_object_h.md](docs/why_object_h.md).
+- **OBJECT DD (66765) remains the primary candidate.** Its 12-month, common-mode-corrected A/m median is 0.0134 m2/kg, 1.05x
+  the TORO-2 deployed-tumbling theory (0.0128), and it is the only unnamed object whose A/m changes over time (0.0103-0.0153).
+  SatNOGS has had TORO-2 follow DD since 2026-09-17 with no TORO-2 signal so far (four observations vetted "good" on
+  2026-11-20 are NasbSat-1 at 401.600 MHz, shown by a Doppler fit).
+- **New first backup: OBJECT CX (66759)**, a steady 0.0074 = 0.95x TORO-2 with panels stowed (0.0078), and it has no twin.
+- Then AA, CY, DM, CN (four near-identical objects: CTC-1 x3 plus one), and last AB, CZ (TRYAD pair) and L (WISDOM-B).
+  CJ was lost by 18 SDS in April and has no TLE.
+- Absolute A/m values computed earlier in the Dec-Jan window were about 1.5x too high; the anchor is now the Apr-May window
+  validated on PARUS-6U1. See [docs/method.md section 10](docs/method.md).
+- Of these nine TLEs only DD is used in SatNOGS (by TORO-2 itself). OBJECT H / R are the PHASMA pair (section 9).
+- Ground-station handoff (goal: switch the beacon on): [docs/handoff_ground_station.md](docs/handoff_ground_station.md) (Traditional Chinese).
 
-**Current best candidate: TRANSPORTER-15 OBJECT DD, NORAD 66765 (2025-276DD). Alternative: OBJECT CJ, NORAD 66746
-(track lost by 18 SDS after 2026-04-07, no usable TLE).**
-
-Evidence, using only quantities independent of any name assignment:
-
-| Group (A/m from Space-Track element-set history + orbit-averaged NRLMSISE-00) | Objects | Plausible payloads |
-|--|--|--|
-| Low 0.0072–0.0080 m²/kg | CN, DM, CY, AA | CTC-1 ×3 (16U), PW-6U (6U), 3UCubed-A (3U, body-mounted cells) |
-| Mid 0.0094–0.0101 | L, CX | WISDOM B (its twin WISDOM A measures 0.0090), SPiN-2 (3U) |
-| High 0.0136–0.0185 | AB, CZ (a pair), **DD**, **CJ** | TRYAD-1/2 (a pair), **TORO-2**, plus one unknown |
-
-TORO-2's deployed CAD model gives a random-tumble A/m of 0.0128 m²/kg and a face-into-flow value of 0.0182. DD (0.0185) matches
-the face-on case (1.02×), CJ (0.0136) the tumbling case (1.06×). A/m cannot separate them; DD has a usable TLE, so it is tracked first.
-The A/m method was validated on the lab's own PARUS-6U1 (known 7 kg 6U, tumbling): theory 0.0079 vs observed 0.0075.
-
-Lesson learned: A/m alone cannot settle identity (H's 0.021 fits a 3U with panels just as well as an 8U). Before proposing a
-candidate, check SatNOGS DB and the community.libre.space launch thread; RF-confirmed identifications are kept in
-[data/identifications.json](data/identifications.json) and excluded automatically.
-
-Candidate TLEs: [results/toro2_candidate_tles.txt](results/toro2_candidate_tles.txt). Scoring: [results/candidates_ranked.md](results/candidates_ranked.md).
-7-day pass schedule for the top candidate (NTUT and TASA ground stations, Taiwan): [results/stk/pass_schedule_R01.md](results/stk/pass_schedule_R01.md).
+Candidate TLEs: [results/toro2_candidate_tles.txt](results/toro2_candidate_tles.txt). A/m series: [results/am_timeseries.md](results/am_timeseries.md).
+Pass tables: [results/stk/pass_schedule.csv](results/stk/pass_schedule.csv) (R01 = DD, R02 = CX, ...).
 
 ## Daily update
 

@@ -6,30 +6,19 @@ TORO-2（Pyras / TASA，8U CubeSat，約 15 kg）於 2025-11-28 18:44 UTC 搭乘
 Transporter-15 的 **未識別物件（TRANSPORTER-15 OBJECT xx）** 中找出最可能是 TORO-2 的 TLE，
 並在實驗室的 STK 10 中建立場景、計算對 NTUT / TASA 地面站的過境時段，供地面站盲追。
 
-## 目前結論（2026-09-17 修正）
+## 目前結論（2026-12-05 重新搜尋）
 
-**2026-09-16 重大修正：先前的主候選 OBJECT H (66673) 已由 SatNOGS / Libre Space 以射頻觀測與 ikhnos Doppler 分析確認為 PHASMA-LAMARR，
-OBJECT R (66681) 為 PHASMA-DIRAC（兩顆都是帆板展開的 3U）。射頻證據優先於軌道動力學推論，H 與 R 排除。**
-GCAT 對本次發射的名字指派多處錯誤（H、R、CX、CJ），排名已不再使用 GCAT 的識別與質量。詳見 [docs/method.zh-TW.md §9](docs/method.zh-TW.md)。
+- **主候選仍是 OBJECT DD（66765）**：12 個月、共模修正後的 A/m 中位 0.0134 m²/kg，等於 TORO-2「帆板展開、翻滾」理論值 0.0128 的 1.05 倍，
+  而且是唯一 A/m 會隨時間變動（0.0103~0.0153）的未命名物件。SatNOGS 自 2026-09-17 起已讓 TORO-2 追 DD，至今沒有收到 TORO-2 訊號
+  （11 月 20 日 4 筆標為 good 的觀測經都卜勒擬合是 NasbSat-1，401.600 MHz）。
+- **新的第一備援 OBJECT CX（66759）**：穩定的 0.0074，等於 TORO-2「帆板收合」理論 0.0078 的 0.95 倍，且沒有雙胞胎。
+- 其次 AA、CY、DM、CN（四顆幾乎相同，CTC-1 ×3 加一顆），最後 AB、CZ（TRYAD 對）、L（WISDOM-B）。CJ 已失追，無 TLE。
+- 先前用 12 月~1 月視窗算的絕對 A/m 高估約 1.5 倍，已改用 PARUS-6U1 驗證過的 4~5 月視窗為基準。詳見 [docs/method.zh-TW.md §10](docs/method.zh-TW.md)。
+- 這 9 組 TLE 在 SatNOGS 上除 DD（TORO-2 自己）外沒有任何人使用。OBJECT H / R 是 PHASMA 雙星（§9）。
+- **地面站交接文件：[docs/handoff_ground_station.md](docs/handoff_ground_station.md)**（目標：打開 beacon）。
 
-**目前最可能是 TORO-2 的物件：TRANSPORTER-15 OBJECT DD，NORAD 66765（2025-276DD）；替代候選 OBJECT CJ，NORAD 66746（18 SDS 自 2026-04-07 起失追，無可用 TLE）。**
-
-依據（只用與名字無關的物理量）：
-
-| 群（Space-Track 歷史根數 + NRLMSISE-00 反推 A/m） | 物件 | 對應酬載 |
-|--|--|--|
-| 低 0.0072–0.0080 m²/kg | CN、DM、CY、AA | CTC-1 ×3、PW-6U、3UCubed-A（貼附電池） |
-| 中 0.0094–0.0101 | L、CX | WISDOM B、SPiN-2 |
-| 高 0.0136–0.0185 | AB、CZ（成對）、**DD**、**CJ** | TRYAD-1/2（成對）、**TORO-2**、＋一個未知 |
-
-TORO-2 展開態 CAD 的理論 A/m：隨機翻滾 0.0128、大面迎風 0.0182。DD 的 0.0185 對應大面迎風（1.02×），CJ 的 0.0136 對應隨機翻滾（1.06×）。
-A/m 分不出兩者，但 DD 有可用 TLE，實務上先追 DD。方法本身已用實驗室的 PARUS-6U1（狀態已知）驗證，誤差 5%。
-
-教訓：A/m 不能單獨定案（H 的 0.021 同樣符合 3U＋帆板）；提出候選前先查 SatNOGS DB 與 community.libre.space 的發射討論串，
-已確認的射頻識別收在 [data/identifications.json](data/identifications.json)，排名腳本自動排除。
-
-候選 TLE 見 [results/toro2_candidate_tles.txt](results/toro2_candidate_tles.txt)，完整評分見 [results/candidates_ranked.md](results/candidates_ranked.md)，
-過境時段見 [results/stk/pass_schedule_R01.md](results/stk/pass_schedule_R01.md)（重跑 `stk_build_scenario.py` 後 R01 = DD）。
+候選 TLE：[results/toro2_candidate_tles.txt](results/toro2_candidate_tles.txt)；A/m 時間序列：[results/am_timeseries.md](results/am_timeseries.md)；
+過境表：[results/stk/pass_schedule.csv](results/stk/pass_schedule.csv)（R01 = DD、R02 = CX …）。
 
 ## 每日更新流程
 
