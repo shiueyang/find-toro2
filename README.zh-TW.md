@@ -12,7 +12,7 @@ Transporter-15 的 **未識別物件（TRANSPORTER-15 OBJECT xx）** 中找出�
   而且是唯一 A/m 會隨時間變動（0.0103~0.0153）的未命名物件。SatNOGS 自 2026-09-17 起已讓 TORO-2 追 DD，至今沒有收到 TORO-2 訊號
   （11 月 20 日 4 筆標為 good 的觀測經都卜勒擬合是 NasbSat-1，401.600 MHz）。
 - **新的第一備援 OBJECT CX（66759）**：穩定的 0.0074，等於 TORO-2「帆板收合」理論 0.0078 的 0.95 倍，且沒有雙胞胎。
-- 其次 AA、CY、DM、CN（四顆幾乎相同，CTC-1 ×3 加一顆），最後 AB、CZ（TRYAD 對）、L（WISDOM-B）。CJ 已失追，無 TLE。
+- 其次 AA、CY、DM、CN（四顆幾乎相同，CTC-1 ×3 加一顆），最後 AB、CZ（TRYAD 對）、L（WISDOM-B）。CJ 已排除：它屬於土耳其軌道拖船 FGN-TUG-S01 的任務（2025-12 做過軌道面改變，見 docs/method.md §11）。
 - 先前用 12 月~1 月視窗算的絕對 A/m 高估約 1.5 倍，已改用 PARUS-6U1 驗證過的 4~5 月視窗為基準。詳見 [docs/method.zh-TW.md §10](docs/method.zh-TW.md)。
 - 這 9 組 TLE 在 SatNOGS 上除 DD（TORO-2 自己）外沒有任何人使用。OBJECT H / R 是 PHASMA 雙星（§9）。
 - **地面站交接文件：[docs/handoff_ground_station.md](docs/handoff_ground_station.md)**（目標：打開 beacon）。
@@ -59,4 +59,5 @@ docs/            方法說明
 - [x] 步驟 4：候選 TLE 交付（results/toro2_candidate_tles.txt）
 - [x] 步驟 5：Space-Track 歷史 TLE 驗證（相位回推無鑑別力；衰減率支持 H 為失控 8U，備援改為 R）
 - [x] 步驟 6：SatNOGS 回覆：H = PHASMA-LAMARR、R = PHASMA-DIRAC，候選改為 DD（備援 CJ）
-- [ ] 步驟 7：Space-Track 查 CJ 狀態與 RCS_SIZE；SatNOGS 對 DD 排觀測；地面站追蹤結果回饋
+- [x] 步驟 7：CJ 排除（FGN-TUG-S01 任務的物件，2026-12-06）
+- [ ] 步驟 8：地面站對 DD、CX 的握手探測結果回饋

@@ -16,7 +16,7 @@ track it blind and attempt to command it.
   2026-11-20 are NasbSat-1 at 401.600 MHz, shown by a Doppler fit).
 - **New first backup: OBJECT CX (66759)**, a steady 0.0074 = 0.95x TORO-2 with panels stowed (0.0078), and it has no twin.
 - Then AA, CY, DM, CN (four near-identical objects: CTC-1 x3 plus one), and last AB, CZ (TRYAD pair) and L (WISDOM-B).
-  CJ was lost by 18 SDS in April and has no TLE.
+  CJ is ruled out: it belongs to the Turkish orbital-tug mission FGN-TUG-S01 (plane change in December 2025; see docs/method.md section 11).
 - Absolute A/m values computed earlier in the Dec-Jan window were about 1.5x too high; the anchor is now the Apr-May window
   validated on PARUS-6U1. See [docs/method.md section 10](docs/method.md).
 - Of these nine TLEs only DD is used in SatNOGS (by TORO-2 itself). OBJECT H / R are the PHASMA pair (section 9).
@@ -72,4 +72,5 @@ docs/                method (EN / zh-TW), superseded OBJECT H evidence summary (
 - [x] Space-Track history: phase method inconclusive; decay-rate / A/m analysis
 - [x] A/m method validated on PARUS-6U1; CAD-based projected area for TORO-2
 - [x] 2026-09-16: SatNOGS identifies H = PHASMA-LAMARR, R = PHASMA-DIRAC; candidate changed to DD (alternative CJ)
-- [ ] Space-Track status of CJ and RCS_SIZE check; SatNOGS observations on DD; ground-station result
+- [x] 2026-12-06: CJ ruled out (an object of the FGN-TUG-S01 mission)
+- [ ] Ground-station handshake probing of DD and CX

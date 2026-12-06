@@ -263,6 +263,47 @@ TORO-2 (11 kg) theory: deployed tumbling 0.0128, deployed face-on 0.0182, stowed
 If CJ is TORO-2 there is currently no way to track it. Of these nine TLEs only DD is used in SatNOGS, by TORO-2 itself.
 Ground-station handoff: [handoff_ground_station.md](handoff_ground_station.md).
 
+## 11. OBJECT CJ ruled out: it belongs to the FGN-TUG-S01 orbital-tug mission (2026-12-06)
+
+Script `scripts/cj_maneuver_check.py`, result `results/cj_maneuver_check.md`.
+
+**Why CJ dropped out of the catalog.** Element sets for 66746 kept arriving at the normal cadence right up to 2026-04-07
+(about 35 per 14 days, largest gap 1 day). It did not fade out; it stopped abruptly. The satcat has no decay date and no other
+object was within 119 km at its last epoch. Its element history shows it was never a passive object:
+
+- **An orbit-plane change between 2025-12-21 and 12-24.** Inclination went from 97.442 deg to 97.383 deg, semi-major axis dropped
+  6 km, eccentricity went from 0.0001 to 0.0013. For the next four months its inclination stayed 0.056 deg below every other object
+  of the launch (which agree with each other to +/-0.005 deg), and its RAAN drifted away at -0.0054 deg/day, as J2 predicts for that
+  offset; the drift extrapolates back to zero around 2025-12-27. A 0.056 deg plane change needs about 7.5 m/s. Drag cannot do that.
+- **Later persistent orbit raises**: +0.8 km around 2026-01-20 and +0.9 km on 2026-02-12. DD, CX and PHASMA-LAMARR show none.
+- **Between the raises its decay rate is steady**, close to PHASMA-LAMARR. The "CJ A/m rose from 0.0119 to 0.0165" reported in
+  sections 9.5 and 10.2 was an artefact of the raises falling inside the 30-day windows.
+  **"Only DD and CJ have a varying A/m" is corrected to "only DD".**
+
+**What it is.** The catalog later gained 2025-276EE = **FGN-TUG-S01** (NORAD 100399, Turkey, about 1215 x 530 km, inclination
+97.369 deg) and 2025-276EF = FRG-10D1 (NORAD 100400, about 704 x 526 km, 97.380 deg). They are the only objects of the launch in
+the same offset plane as CJ (everything else is at 97.40-97.41 deg; the two PELICANs at 97.27 deg are unrelated). The first post of
+the SatNOGS thread lists FGN-TUG-S01 as deployed directly from Falcon 9. Back-propagating the present nodal rate of the tug puts its
+departure from the common plane in late December 2025 (assuming its orbit has changed little since; good to a few weeks), which
+matches the date of the plane change seen on CJ.
+
+Inference: before 12-22, 66746 was the tug before its burn (very low drag at the time); after 12-24 the number followed an object of
+the tug mission left near 500 km in the new plane (a stage of the tug, FRG-10D1, or another separated part; these cannot be told
+apart). The most likely reason for the loss on 2026-04-07 is another manoeuvre, after which observations no longer matched the old
+elements, and the objects were re-catalogued later as 100399 / 100400. Space-Track does not publish reasons, so this last step is
+an inference.
+
+**Consequences for TORO-2.**
+- CJ is not TORO-2: a satellite released directly by Falcon 9 and silent ever since cannot make a 7.5 m/s plane change in its third
+  week and raise its orbit afterwards.
+- The only unnamed singletons that still have element sets are **DD** and **CX**. DD is the only one whose A/m varies with time.
+- Nine unidentified objects remain for ten unmatched names (TORO-2, SPiN-2, TRYAD-1/2, CTC-1A/B/C, PW-6U, 3UCubed-A, WISDOM B),
+  so one payload has no object of its own in the catalog. That payload could be TORO-2; this cannot be excluded.
+
+**SatNOGS check (2026-12-06).** Nobody in the thread (13951, up to post 255) or anywhere on the forum has identified OBJECT DD;
+the only mentions are element-set dumps from December 2025 and our own post 251. TORO-2 (98495) follows 66765 in the DB because we
+asked for it on 2026-09-17, so that link is **not independent evidence**. No TORO-2 network observation since 2026-11-21 shows a signal.
+
 ## 8. Ground-station operations (from 2026-09-16: track OBJECT DD first; CJ depends on its Space-Track status)
 
 - Track `results/toro2_candidate_tles.txt` entry 1 (OBJECT H) first; passes in `results/stk/access_R01_*`.
