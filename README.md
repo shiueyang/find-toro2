@@ -14,7 +14,7 @@ track it blind and attempt to command it.
   the TORO-2 deployed-tumbling theory (0.0128), and it is the only unnamed object whose A/m changes over time (0.0103-0.0153).
   SatNOGS has had TORO-2 follow DD since 2026-09-17 with no TORO-2 signal so far (four observations vetted "good" on
   2026-11-20 are NasbSat-1 at 401.600 MHz, shown by a Doppler fit).
-- **New first backup: OBJECT CX (66759)**, a steady 0.0074 = 0.95x TORO-2 with panels stowed (0.0078), and it has no twin.
+- **New first backup: OBJECT CX (66759)**, a steady 0.0074 = 0.95x TORO-2 with panels stowed (0.0078), and it has no twin. Panel deployment is automatic at separation and does not need the OBC (confirmed 2026-12-06), so CX only fits if the deployment mechanism failed.
 - Then AA, CY, DM, CN (four near-identical objects: CTC-1 x3 plus one), and last AB, CZ (TRYAD pair) and L (WISDOM-B).
   CJ is ruled out: it belongs to the Turkish orbital-tug mission FGN-TUG-S01 (plane change in December 2025; see docs/method.md section 11).
 - Absolute A/m values computed earlier in the Dec-Jan window were about 1.5x too high; the anchor is now the Apr-May window
